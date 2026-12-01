@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import JsonLd, { organizationSchema } from "@/components/JsonLd";
 import AppShell from "@/components/AppShell";
@@ -100,10 +101,14 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
         />
+        <link rel="stylesheet" href="/guides/lead.css" />
         <JsonLd data={organizationSchema} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <AppShell>{children}</AppShell>
+        {/* Lead popup on every page (15s after load). Leads -> /api/lead, view at /guides/leads?key=... */}
+        <Script src="/guides/config.js" strategy="afterInteractive" />
+        <Script src="/guides/lead.js" strategy="afterInteractive" />
       </body>
     </html>
   );

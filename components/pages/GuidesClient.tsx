@@ -2,7 +2,6 @@
 
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useMemo, useState } from "react";
-import Script from "next/script";
 import { REEL_GUIDES } from "@/constants/guides";
 
 interface GuidesClientProps {
@@ -38,7 +37,6 @@ export default function GuidesClient({ whatsappUrl }: GuidesClientProps) {
 
   return (
     <div className="min-h-screen bg-kc-paper text-kc-ink antialiased">
-      <link rel="stylesheet" href="/guides/lead.css" />
 
       {/* Top bar — same brand lockup as the main site */}
       <header className="sticky top-0 z-50 bg-gradient-to-r from-kc-navy-900 to-kc-navy-700 shadow-md">
@@ -159,8 +157,6 @@ export default function GuidesClient({ whatsappUrl }: GuidesClientProps) {
         </p>
       </main>
 
-      <Script src="/guides/config.js" strategy="afterInteractive" />
-      <Script src="/guides/lead.js" strategy="afterInteractive" />
     </div>
   );
 }

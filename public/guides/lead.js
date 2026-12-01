@@ -2,6 +2,7 @@
    Ek baar submit ho gaya to is phone/browser pe dobara nahi. Data -> Google Sheet (config.js: sheetUrl). */
 (function () {
   if (window.__y2kLead) return; window.__y2kLead = true;
+  if (/^\/guides\/leads/.test(location.pathname)) return; // leads dashboard pe form nahi
   const C = window.Y2K || {};
   const KEY = "y2k_lead_done_v2"; // v2: purane test/WhatsApp-fallback submits ko phir se form dikhe
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };

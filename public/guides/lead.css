@@ -1,5 +1,5 @@
 /* lead popup */
-.ld-ov { position: fixed; inset: 0; z-index: 100; background: rgba(5,8,16,.78); display: none; align-items: center; justify-content: center; padding: 14px; font-family: Poppins, system-ui, sans-serif; }
+.ld-ov { position: fixed; inset: 0; z-index: 100000; background: rgba(5,8,16,.78); display: none; align-items: center; justify-content: center; padding: 14px; font-family: Poppins, system-ui, sans-serif; }
 .ld-ov.show { display: flex; }
 .ld-m { position: relative; width: 100%; max-width: 420px; max-height: 92vh; overflow-y: auto; background: #fff; color: #1b2230; border-radius: 20px; padding: 20px 18px 16px; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: ldIn .25s ease-out; }
 @keyframes ldIn { from { transform: translateY(24px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
