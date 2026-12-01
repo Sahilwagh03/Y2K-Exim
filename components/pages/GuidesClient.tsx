@@ -160,7 +160,7 @@ export default function GuidesClient({ whatsappUrl }: GuidesClientProps) {
       </main>
 
       <Script src="/guides/config.js" strategy="afterInteractive" />
-      <Script src="/guides/lead.js" strategy="lazyOnload" />
+      <Script src="/guides/lead.js" strategy="afterInteractive" />
     </div>
   );
 }

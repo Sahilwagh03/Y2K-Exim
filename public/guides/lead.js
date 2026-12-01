@@ -3,10 +3,12 @@
 (function () {
   if (window.__y2kLead) return; window.__y2kLead = true;
   const C = window.Y2K || {};
-  const KEY = "y2k_lead_done";
+  const KEY = "y2k_lead_done_v2"; // v2: purane test/WhatsApp-fallback submits ko phir se form dikhe
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  if (store.get(KEY) === "1") return;
+  const force = /[?&]form=1/.test(location.search); // test: page?form=1 -> form 2 sec mein, chahe pehle submit kiya ho
+  if (store.get(KEY) === "1" && !force) return;
   const EVERY = (C.popupEverySeconds || 15) * 1000;
+  const FIRST = force ? 2000 : EVERY;
   const guide = document.body.dataset.guide || location.pathname.replace(/^\/+|\/+$/g, "") || "home";
   const logo = C.logo || "/guides/logo.png";
 
@@ -35,7 +37,7 @@
 
   function open() { if (done) return; wrap.classList.add("show"); document.documentElement.style.overflow = "hidden"; }
   function close() { wrap.classList.remove("show"); document.documentElement.style.overflow = ""; if (!done) { clearTimeout(timer); timer = setTimeout(open, EVERY); } }
-  timer = setTimeout(open, EVERY);
+  timer = setTimeout(open, FIRST);
   q(".ld-x").onclick = close;
   wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && wrap.classList.contains("show")) close(); });
