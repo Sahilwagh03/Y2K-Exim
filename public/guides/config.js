@@ -3,7 +3,7 @@ window.Y2K = {
   handle: "y2keximofficial",                 // Instagram username (bina @)
   whatsapp: "917774988189",                  // country code ke saath, bina + ke
   // Google Sheet ka Apps Script "Web app" URL (SETUP.md step 2). Khaali ho to form WhatsApp pe bhej dega.
-  sheetUrl: "",
+  sheetUrl: "/api/lead",          // y2kexim.com API (Vercel Blob). Leads: /guides/leads?key=...
   popupEverySeconds: 15                      // page khulne ke itne sec baad form; band karne ke baad phir itne sec mein (submit tak)
 };
 

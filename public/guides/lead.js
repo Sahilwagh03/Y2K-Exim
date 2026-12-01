@@ -20,6 +20,7 @@
     <form class="ld-f" novalidate>
       <label>Aapka naam*<input name="name" autocomplete="name" required maxlength="80"></label>
       <label>WhatsApp number*<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10 digit mobile" maxlength="16"></label>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label>City<input name="city" autocomplete="address-level2" maxlength="60"></label>
       <label>Aapki problem kya hai?*<textarea name="problem" rows="3" required maxlength="600" placeholder="Jaise: IGST refund 6 mahine se pending hai, SB005 error aa raha hai…"></textarea></label>
       <p class="ld-err" hidden></p>
@@ -53,8 +54,11 @@
     const btn = q(".ld-b"); btn.disabled = true; btn.textContent = "Bhej rahe hain…";
     const payload = new URLSearchParams(Object.assign({}, d, { guide, page: location.href.split("?")[0], ua: navigator.userAgent.slice(0, 180) }));
     if (C.sheetUrl) {
-      try { await fetch(C.sheetUrl, { method: "POST", mode: "no-cors", body: payload }); }
-      catch (x) { btn.disabled = false; btn.textContent = "Submit"; return fail("Internet check karke dobara try karo."); }
+      try {
+        const sameSite = C.sheetUrl.charAt(0) === "/";
+        const r = await fetch(C.sheetUrl, sameSite ? { method: "POST", body: payload } : { method: "POST", mode: "no-cors", body: payload });
+        if (sameSite && !r.ok) throw new Error("status " + r.status);
+      } catch (x) { btn.disabled = false; btn.textContent = "Submit"; return fail("Submit nahi hua — internet check karke dobara try karo."); }
     }
     done = true; clearTimeout(timer); store.set(KEY, "1");
     const wa = "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(`Hi Y2K Exim, main ${d.name}${d.city ? " (" + d.city + ")" : ""}. Meri problem: ${d.problem}`);
