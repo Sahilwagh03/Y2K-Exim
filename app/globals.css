@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+:root {
+  --font-manrope: "Manrope";
+  --font-fraunces: "Fraunces";
+}
+
 @theme {
   --font-sans: var(--font-manrope), sans-serif;
   --font-display: var(--font-fraunces), serif;
