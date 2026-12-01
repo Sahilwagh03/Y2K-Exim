@@ -1,16 +1,17 @@
-/* Lead form: page khulne ke 15 sec baad aata hai. Band (×) karo to 15 sec baad phir.
-   Ek baar submit ho gaya to is phone/browser pe dobara nahi. Data -> Google Sheet (config.js: sheetUrl). */
+/* Lead form: /guides + guide pages pe 10 sec, baaki site pe 15 sec baad aata hai. Band (x) karo to utne sec baad phir.
+   Ek baar submit ho gaya to is phone/browser pe dobara nahi. Data -> /api/lead (config.js: sheetUrl). */
 (function () {
   if (window.__y2kLead) return; window.__y2kLead = true;
-  if (/^\/guides\/leads/.test(location.pathname)) return; // leads dashboard pe form nahi
+  const isDash = () => /^\/guides\/leads/.test(location.pathname); // leads dashboard pe form nahi
   const C = window.Y2K || {};
   const KEY = "y2k_lead_done_v2"; // v2: purane test/WhatsApp-fallback submits ko phir se form dikhe
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const force = /[?&]form=1(?:&|$)/.test(location.search); // test: page?form=1 -> form 2 sec mein, chahe pehle submit kiya ho
   if (store.get(KEY) === "1" && !force) return;
-  const EVERY = (C.popupEverySeconds || 15) * 1000;
-  const FIRST = force ? 2000 : EVERY;
-  const guide = document.body.dataset.guide || location.pathname.replace(/^\/+|\/+$/g, "") || "home";
+  // /guides aur keyword guide pages: 10 sec. Baaki site: 15 sec (config).
+  const delayFor = () => (/^\/guides(\/|$)/.test(location.pathname) ? (C.guidesPopupSeconds || 10) : (C.popupEverySeconds || 15)) * 1000;
+  const FIRST = force ? 2000 : delayFor();
+  const where = () => document.body.dataset.guide || location.pathname.replace(/^\/+|\/+$/g, "") || "home";
   const logo = C.logo || "/guides/logo.png";
 
   const wrap = document.createElement("div");
@@ -36,9 +37,18 @@
   const q = (s) => wrap.querySelector(s);
   let timer = null, done = false;
 
-  function open() { if (done) return; wrap.classList.add("show"); document.documentElement.style.overflow = "hidden"; }
-  function close() { wrap.classList.remove("show"); document.documentElement.style.overflow = ""; if (!done) { clearTimeout(timer); timer = setTimeout(open, EVERY); } }
-  timer = setTimeout(open, FIRST);
+  function open() { if (done || isDash()) return; wrap.classList.add("show"); document.documentElement.style.overflow = "hidden"; }
+  function close() { wrap.classList.remove("show"); document.documentElement.style.overflow = ""; if (!done) { clearTimeout(timer); timer = setTimeout(open, delayFor()); } }
+  if (!isDash()) timer = setTimeout(open, FIRST);
+  // Site ke andar page badla (Next.js link) -> naye page ke hisaab se timer naya: /guides pe 10 sec, keyword guide pe bhi
+  let lastPath = location.pathname;
+  function onRoute() {
+    if (location.pathname === lastPath) return; lastPath = location.pathname;
+    if (done || wrap.classList.contains("show")) return;
+    clearTimeout(timer); if (!isDash()) timer = setTimeout(open, delayFor());
+  }
+  ["pushState", "replaceState"].forEach((m) => { const o = history[m]; history[m] = function () { const r = o.apply(this, arguments); setTimeout(onRoute, 0); return r; }; });
+  window.addEventListener("popstate", onRoute);
   q(".ld-x").onclick = close;
   wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && wrap.classList.contains("show")) close(); });
@@ -55,7 +65,7 @@
     if (d.problem.length < 5) return fail("Apni problem thodi detail mein likho.");
     err.hidden = true; d.phone = digits;
     const btn = q(".ld-b"); btn.disabled = true; btn.textContent = "Bhej rahe hain…";
-    const payload = new URLSearchParams(Object.assign({}, d, { guide, page: location.href.split("?")[0], ua: navigator.userAgent.slice(0, 180) }));
+    const payload = new URLSearchParams(Object.assign({}, d, { guide: where(), page: location.href.split("?")[0], ua: navigator.userAgent.slice(0, 180) }));
     if (C.sheetUrl) {
       try {
         const sameSite = C.sheetUrl.charAt(0) === "/";

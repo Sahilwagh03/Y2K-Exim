@@ -4,7 +4,8 @@ window.Y2K = {
   whatsapp: "917774988189",                  // country code ke saath, bina + ke
   // Google Sheet ka Apps Script "Web app" URL (SETUP.md step 2). Khaali ho to form WhatsApp pe bhej dega.
   sheetUrl: "/api/lead",          // y2kexim.com API (Vercel Blob). Leads: /guides/leads?key=...
-  popupEverySeconds: 15                      // page khulne ke itne sec baad form; band karne ke baad phir itne sec mein (submit tak)
+  popupEverySeconds: 15,                     // baaki site: itne sec baad form (band karne pe phir itne sec mein, submit tak)
+  guidesPopupSeconds: 10                     // /guides aur keyword guide pages pe
 };
 
 // Nayi reel = sabse upar ek line. id = chhota naam (URL: ?reel=id). tags = search words.
