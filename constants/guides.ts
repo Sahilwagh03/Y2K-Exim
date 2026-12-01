@@ -12,6 +12,14 @@ export interface ReelGuide {
 
 export const REEL_GUIDES: ReelGuide[] = [
   {
+    id: "iec",
+    keyword: "IEC",
+    title: "Pehla export: ₹50,000 se pehle dollar tak",
+    tags: "iec dgft first export start exporting buyer sample advance payment cha blue pottery jaipur handicraft",
+    thumb: "/guides/thumbs/iec.jpg",
+    pdf: "/guides/files/Y2K-First-Export-Guide.pdf",
+  },
+  {
     id: "onion",
     keyword: "ONION",
     title: "Onion Powder business: trading se export tak",
