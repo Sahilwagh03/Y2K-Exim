@@ -1,32 +1,32 @@
-/* Lead form: guide khulte hi 5 sec baad aata hai. Band (×) karo to har 5 sec mein wapas.
-   Ek baar submit ho gaya to is phone/browser pe dobara kabhi nahi. Data -> Google Sheet (config.js: sheetUrl). */
+/* Lead form: page khulne ke 15 sec baad aata hai. Band (×) karo to 15 sec baad phir.
+   Ek baar submit ho gaya to is phone/browser pe dobara nahi. Data -> Google Sheet (config.js: sheetUrl). */
 (function () {
+  if (window.__y2kLead) return; window.__y2kLead = true;
   const C = window.Y2K || {};
   const KEY = "y2k_lead_done";
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   if (store.get(KEY) === "1") return;
-  const EVERY = (C.popupEverySeconds || 5) * 1000;
-  const guide = document.body.dataset.guide || location.pathname.split("/").pop().replace(".html", "");
+  const EVERY = (C.popupEverySeconds || 15) * 1000;
+  const guide = document.body.dataset.guide || location.pathname.replace(/^\/+|\/+$/g, "") || "home";
+  const logo = C.logo || "/guides/logo.png";
 
   const wrap = document.createElement("div");
   wrap.className = "ld-ov";
   wrap.innerHTML = `
   <div class="ld-m" role="dialog" aria-modal="true" aria-labelledby="ldT">
-    <button class="ld-x" type="button" aria-label="Band karo">×</button>
-    <div class="ld-top"><img src="logo.png" alt=""><div><b id="ldT">Export mein help chahiye?</b><span>Y2K Exim team aapse WhatsApp/call pe baat karegi</span></div></div>
-    <div class="ld-usp">₹0 advance · pehle kaam, phir payment</div>
+    <button class="ld-x" type="button" aria-label="Close">×</button>
+    <div class="ld-top"><img src="${logo}" alt=""><div><b id="ldT">Apna issue batao</b><span>Y2K Exim · export-import experts since 2000</span></div></div>
+    <p class="ld-lead">Refund atka ho, shipping bill error ho ya maal port pe ruka ho — kaisa bhi case ho, mushkil se mushkil bhi, hamari team solve karti hai. <b>Koi advance fees nahi.</b></p>
     <form class="ld-f" novalidate>
       <label>Aapka naam*<input name="name" autocomplete="name" required maxlength="80"></label>
       <label>WhatsApp number*<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10 digit mobile" maxlength="16"></label>
       <label>City<input name="city" autocomplete="address-level2" maxlength="60"></label>
-      <label>Aap kya karte ho?<select name="role"><option value="">Chuniye</option><option>Already export karta hoon</option><option>Export shuru karna hai</option><option>Manufacturer hoon</option><option>Trader hoon</option><option>Importer hoon</option><option>Student / seekh raha hoon</option></select></label>
-      <label>Kis cheez mein help chahiye?<select name="need"><option value="">Chuniye</option><option>IGST refund atka hai</option><option>IEC / GST / LUT / AD Code registration</option><option>Customs clearance / freight</option><option>RoDTEP / Duty Drawback</option><option>DGFT licence (AA / EPCG)</option><option>FSSAI / APEDA / certificates</option><option>Pehli shipment ka poora process</option><option>Kuch aur</option></select></label>
-      <label>Product (optional)<input name="product" maxlength="80" placeholder="jaise onion powder, garments…"></label>
+      <label>Aapki problem kya hai?*<textarea name="problem" rows="3" required maxlength="600" placeholder="Jaise: IGST refund 6 mahine se pending hai, SB005 error aa raha hai…"></textarea></label>
       <p class="ld-err" hidden></p>
-      <button class="ld-b" type="submit">Submit karo</button>
-      <p class="ld-n">Submit karke aap Y2K Exim ko aapse contact karne ki permission dete ho. Aapka number kisi aur ko nahi diya jaata.</p>
+      <button class="ld-b" type="submit">Submit</button>
+      <p class="ld-n">Submit karke aap Y2K Exim ko WhatsApp/call pe contact karne ki permission dete ho. Aapki details kisi aur ko nahi di jaati.</p>
     </form>
-    <div class="ld-ok" hidden><div class="ld-tick">✓</div><b>Thank you!</b><p>Y2K Exim team jald aapse contact karegi. Abhi baat karni hai?</p><a class="ld-wa" target="_blank" rel="noopener">💬 WhatsApp karo</a><button class="ld-b2" type="button">Guide padho</button></div>
+    <div class="ld-ok" hidden><div class="ld-tick">✓</div><b>Thank you!</b><p>Hamari team aapka case dekh ke jald aapse contact karegi. Abhi baat karni hai?</p><a class="ld-wa" target="_blank" rel="noopener">💬 WhatsApp karo</a><button class="ld-b2" type="button">Close</button></div>
   </div>`;
   document.body.appendChild(wrap);
   const q = (s) => wrap.querySelector(s);
@@ -39,25 +39,25 @@
   wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && wrap.classList.contains("show")) close(); });
 
-  const waText = (d) => `Hi Y2K Exim, main ${d.name}${d.city ? " (" + d.city + ")" : ""}. ${d.need || "Export mein help chahiye"}.${d.product ? " Product: " + d.product + "." : ""} (Guide: ${guide})`;
-
   q(".ld-f").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target, err = q(".ld-err");
     const d = Object.fromEntries(new FormData(f).entries());
     Object.keys(d).forEach((k) => (d[k] = String(d[k]).trim()));
     const digits = d.phone.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
-    if (!d.name) { err.textContent = "Apna naam likho."; err.hidden = false; return; }
-    if (!/^[6-9]\d{9}$/.test(digits)) { err.textContent = "Sahi 10 digit mobile number likho."; err.hidden = false; return; }
+    const fail = (m) => { err.textContent = m; err.hidden = false; };
+    if (!d.name) return fail("Apna naam likho.");
+    if (!/^[6-9]\d{9}$/.test(digits)) return fail("Sahi 10 digit mobile number likho.");
+    if (d.problem.length < 5) return fail("Apni problem thodi detail mein likho.");
     err.hidden = true; d.phone = digits;
     const btn = q(".ld-b"); btn.disabled = true; btn.textContent = "Bhej rahe hain…";
     const payload = new URLSearchParams(Object.assign({}, d, { guide, page: location.href.split("?")[0], ua: navigator.userAgent.slice(0, 180) }));
     if (C.sheetUrl) {
       try { await fetch(C.sheetUrl, { method: "POST", mode: "no-cors", body: payload }); }
-      catch (x) { btn.disabled = false; btn.textContent = "Submit karo"; err.textContent = "Internet check karke dobara try karo."; err.hidden = false; return; }
+      catch (x) { btn.disabled = false; btn.textContent = "Submit"; return fail("Internet check karke dobara try karo."); }
     }
     done = true; clearTimeout(timer); store.set(KEY, "1");
-    const wa = "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(waText(d));
+    const wa = "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent(`Hi Y2K Exim, main ${d.name}${d.city ? " (" + d.city + ")" : ""}. Meri problem: ${d.problem}`);
     q(".ld-wa").href = wa; f.hidden = true; q(".ld-ok").hidden = false;
     if (!C.sheetUrl) window.open(wa, "_blank");
   });

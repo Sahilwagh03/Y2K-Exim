@@ -4,7 +4,7 @@ window.Y2K = {
   whatsapp: "917774988189",                  // country code ke saath, bina + ke
   // Google Sheet ka Apps Script "Web app" URL (SETUP.md step 2). Khaali ho to form WhatsApp pe bhej dega.
   sheetUrl: "",
-  popupEverySeconds: 5                       // form band karne ke baad itne second mein phir aayega (submit tak)
+  popupEverySeconds: 15                      // page khulne ke itne sec baad form; band karne ke baad phir itne sec mein (submit tak)
 };
 
 // Nayi reel = sabse upar ek line. id = chhota naam (URL: ?reel=id). tags = search words.
