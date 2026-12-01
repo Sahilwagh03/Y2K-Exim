@@ -5,7 +5,7 @@
   const C = window.Y2K || {};
   const KEY = "y2k_lead_done_v2"; // v2: purane test/WhatsApp-fallback submits ko phir se form dikhe
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  const force = /[?&]form=1/.test(location.search); // test: page?form=1 -> form 2 sec mein, chahe pehle submit kiya ho
+  const force = /[?&]form=1(?:&|$)/.test(location.search); // test: page?form=1 -> form 2 sec mein, chahe pehle submit kiya ho
   if (store.get(KEY) === "1" && !force) return;
   const EVERY = (C.popupEverySeconds || 15) * 1000;
   const FIRST = force ? 2000 : EVERY;
