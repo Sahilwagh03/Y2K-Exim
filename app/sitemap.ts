@@ -62,6 +62,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${baseUrl}/img/y2k-logo.jpg`],
     },
     {
+      url: `${baseUrl}/guides`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+      images: [`${baseUrl}/img/y2k-logo.jpg`],
+    },
+    {
       url: `${baseUrl}/policy`,
       lastModified: currentDate,
       changeFrequency: "yearly",

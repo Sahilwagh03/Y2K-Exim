@@ -8,7 +8,8 @@ import Footer from "@/components/Footer";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isLandingPage = pathname?.startsWith("/funnel") || pathname?.startsWith("/linkedin");
+  const isLandingPage =
+    pathname?.startsWith("/funnel") || pathname?.startsWith("/linkedin") || pathname?.startsWith("/guides");
 
   if (isLandingPage) {
     return <>{children}</>;

@@ -1,0 +1,16 @@
+/* ================== SIRF YE FILE EDIT KARO ================== */
+window.Y2K = {
+  handle: "y2keximofficial",                 // Instagram username (bina @)
+  whatsapp: "917774988189",                  // country code ke saath, bina + ke
+  // Google Sheet ka Apps Script "Web app" URL (SETUP.md step 2). Khaali ho to form WhatsApp pe bhej dega.
+  sheetUrl: "",
+  popupEverySeconds: 5                       // form band karne ke baad itne second mein phir aayega (submit tak)
+};
+
+// Nayi reel = sabse upar ek line. id = chhota naam (URL: ?reel=id). tags = search words.
+// reel = Instagram reel ka link (post hone ke baad daalo).
+window.REELS = [
+  { id:"onion",  keyword:"ONION",  title:"Onion Powder business: trading se export tak", tags:"onion powder mahuva dehydrated garlic export food masala", link:"docs/onion.html",  pdf:"files/Y2K-Onion-Powder-Guide.pdf", thumb:"thumbs/onion.jpg" },
+  { id:"export", keyword:"EXPORT", title:"Export ka poora process: packing se payment tak", tags:"export documents packing cbm container lcl igst refund shipping bill", link:"docs/export.html", pdf:"files/Y2K-Export-Guide.pdf", thumb:"thumbs/export.jpg" },
+];
+/* ============================================================ */

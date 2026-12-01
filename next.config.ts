@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   compress: true,
+  // Reel guides are static pages in public/guides/<id>.html -> serve them at /guides/<id>
+  async rewrites() {
+    return [{ source: "/guides/:id([a-z0-9-]+)", destination: "/guides/:id.html" }];
+  },
   async headers() {
     return [
       {
