@@ -12,6 +12,14 @@ export interface ReelGuide {
 
 export const REEL_GUIDES: ReelGuide[] = [
   {
+    id: "refund",
+    keyword: "REFUND",
+    title: "Export payment + IGST refund: paisa atakne na do",
+    tags: "igst refund rodtep e-brc lc discrepancy bill of lading shipping bill sb005 payment export",
+    thumb: "/guides/thumbs/refund.jpg",
+    pdf: "/guides/files/Y2K-Payment-Refund-Guide.pdf",
+  },
+  {
     id: "iec",
     keyword: "IEC",
     title: "Pehla export: ₹50,000 se pehle dollar tak",
